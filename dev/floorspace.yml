@@ -1,0 +1,30 @@
+# A made-up floor plan for the seed and the Docker smoke check: a small workshop with a storeroom, an office and an
+# entry, in the format of a space's own plan (`npm run seed -- --floorplan <path>` reads another).
+# name: the map's location in HomeBox. width, height: the drawing area, in any units.
+# rooms: outlines as SVG paths, each with a label at (lx, ly); small: true for a smaller label.
+# racks: storage racks, levels from the floor up. doors: openings in the walls, x, y, width, height. open: edges
+# between two rooms with no wall (drawn dashed). benches: tables. All boxes are x, y, width, height.
+name: Floorspace
+width: 800
+height: 500
+rooms:
+  - { id: workshop, path: 'M0 0H520V320H0Z', lx: 260, ly: 300, label: Workshop }
+  - { id: storeroom, path: 'M520 0H800V320H520Z', lx: 660, ly: 300, label: Storeroom }
+  - { id: office, path: 'M0 320H330V500H0Z', lx: 165, ly: 480, label: Office }
+  - { id: entry, path: 'M330 320H800V500H330Z', lx: 565, ly: 480, label: Entry }
+racks:
+  - { id: A, x: 20, y: 12, w: 200, h: 60, levels: 3 }
+  - { id: B, x: 250, y: 12, w: 200, h: 60, levels: 3 }
+  - { id: C, x: 545, y: 12, w: 230, h: 60, levels: 4 }
+  - { id: D, x: 545, y: 200, w: 120, h: 40, levels: 2 }
+  - { id: E, x: 20, y: 340, w: 120, h: 40, levels: 3 }
+doors:
+  - { x: 517, y: 120, w: 6, h: 60 } # workshop to the storeroom
+  - { x: 380, y: 317, w: 80, h: 6 } # workshop to the entry
+  - { x: 327, y: 400, w: 6, h: 50 } # office to the entry
+  - { x: 797, y: 400, w: 6, h: 60 } # entry, outside
+open:
+  - { x: 600, y: 310, w: 180, h: 20 } # storeroom and entry
+benches:
+  - { x: 300, y: 150, w: 160, h: 50 } # workshop
+  - { x: 30, y: 420, w: 90, h: 50 } # office desk

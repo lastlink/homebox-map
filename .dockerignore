@@ -1,0 +1,11 @@
+node_modules
+dist
+archive
+dev/.env
+deploy/.env
+test-results
+.npm
+.tools
+.git
+.eslintcache
+*.log

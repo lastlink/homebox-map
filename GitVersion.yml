@@ -1,0 +1,41 @@
+workflow: GitFlow/v1
+
+mode: ContinuousDelivery
+assembly-versioning-scheme: MajorMinorPatch
+assembly-file-versioning-scheme: MajorMinorPatch
+semantic-version-format: Strict
+commit-message-incrementing: Enabled
+
+# Tags are 3-part (0.1.0; a leading v is also accepted). Working branches
+# here are `<owner>/<name>` (lastlink/guilds), which the built-in `feature` regex does not match, so they would fall
+# into the `unknown` config; the block below covers them.
+branches:
+  main:
+    regex: ^main$|^master$
+    increment: Patch          # a merge to main bumps PATCH; MAJOR/MINOR are manual (tag-driven)
+    is-main-branch: true
+    is-release-branch: true
+    prevent-increment:
+      of-merged-branch: true
+    track-merge-target: true
+    track-merge-message: true
+
+  feature:
+    regex: ^(?:f|feat|features?|[\w.-]+)[/-](?<BranchName>.+)$
+    increment: Inherit
+    label: "beta{BranchName}"
+    track-merge-message: true
+    source-branches:
+      - main
+
+  pull-request:
+    regex: ^(pull|pull-requests|pr)[/-](?<Number>\d+)
+    increment: Inherit
+    mode: ContinuousDelivery
+    label: pr{Number}
+    prevent-increment:
+      of-merged-branch: true
+    track-merge-message: true
+    source-branches:
+      - main
+      - feature

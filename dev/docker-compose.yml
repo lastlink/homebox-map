@@ -1,0 +1,29 @@
+# Local HomeBox for developing and testing the map (never a real instance): HomeBox 0.27.1 on a throwaway volume, and
+# nginx putting HomeBox's API and the map's Vite dev server on one origin, http://localhost:7790. HomeBox sends no CORS
+# headers, so the map has to be served from HomeBox's origin; this proxy is that origin here.
+# Start and stop it with `npm run homebox:up` / `npm run homebox:down`, which also write dev/.env the first time.
+name: homebox-map-dev
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:0.27.1
+    environment:
+      HBOX_AUTH_API_KEY_PEPPER: ${HBOX_AUTH_API_KEY_PEPPER:?run npm run homebox:up, which writes dev/.env}
+      HBOX_OPTIONS_ALLOW_ANALYTICS: "false"
+    volumes:
+      - homebox-data:/data/
+    ports:
+      - "127.0.0.1:3100:7745" # HomeBox's own UI, to look at what the map shows
+  proxy:
+    image: nginx:1.29-alpine
+    environment:
+      VITE_PORT: ${VITE_PORT:-5180}
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "127.0.0.1:7790:7790"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - homebox
+volumes:
+  homebox-data:
